@@ -1,7 +1,5 @@
 # portfolio-showcase — Agent Instructions
 
-> Mirror pair: keep in sync with `.github/copilot-instructions.md`.
-
 ## What this repo is
 
 A **seeded** competitor-pricing pipeline used as a public proof-of-work:
