@@ -2,6 +2,17 @@
 
 All notable changes to this repo are documented here. Newest first.
 
+## 2026-12-05
+
+### Changed
+
+- **docs:** Consolidated the agent instruction set into a single file. `AGENTS.md`
+  is now the only instruction file; `.github/copilot-instructions.md` was removed,
+  and the "mirror pair — keep in sync" header that pointed each file at the other
+  is gone. `copilot instruction list` now resolves one instruction source instead
+  of loading two near-identical copies. No behavioural rules changed: the two
+  files differed only in that header line.
+
 ## 2026-10-07
 
 ### Added
