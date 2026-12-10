@@ -21,16 +21,6 @@ It is **not** connected to any vendor. All pricing is illustrative and fixed at
 There is **no remote host**. Do not probe or SSH anywhere — this repo runs
 entirely on the local machine.
 
-## End-of-Session Ritual
-
-1. **Update `SYSTEM_SNAPSHOT.md`** with what actually changed this session.
-2. **Run tests** to confirm nothing broke.
-3. **Commit and document** (`PLANBOOK.md` / `CHANGELOG.md`) before ending.
-
-The repo's local `pre-commit` hook does 2 and 3 partially for you: it refreshes
-the snapshot date and **blocks the commit if the test command in
-`probe_config.yaml` fails**.
-
 ## Key Architecture
 
 | Piece | Detail |
@@ -63,16 +53,6 @@ the snapshot date and **blocks the commit if the test command in
   other GitHub accounts, or commit hashes from other projects. When a design idea
   came from elsewhere, describe the *idea*, not where it came from — a reader
   cannot follow the reference anyway.
-
-## Hard Constraints (Anti-Overengineering)
-
-- **Zero Added Daemons**: Never create or propose new systemd services, timers, cron jobs, or background processes unless the prompt explicitly orders it by name. Run tasks in-process or via simple CLI commands.
-- **Strict Repo Boundary**: Never inspect, edit, or defer tasks to sibling repos within the same session. If an issue touches another repo, log a one-line note and STOP.
-- **Dependency Freeze**: Never add new packages (pip, npm, apt) or external tools if standard library or existing dependencies can solve the problem.
-- **Rule of Least Mechanism**: Prefer a single function in an existing file over new classes, generic interfaces, config files, or helper modules. No speculative extensibility.
-- **Two-File Radius**: If a proposed implementation touches or creates more than 2 files, HALT and present the plan to the user for explicit approval before writing any code.
-
-**Owner Override** — Only the user may lift a constraint, and only by writing `@override <name> — <reason>` in a message. Names: `daemons`, `repo-boundary`, `deps`, `mechanism`, `files`. Scope is that one task; append `session` (e.g. `@override deps session — …`) to extend it to the whole session. The agent must never self-grant an override. Record every override + reason in the session notes; it does not carry into the next session.
 
 ## Conventions
 
