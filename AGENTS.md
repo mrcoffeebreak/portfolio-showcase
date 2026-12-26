@@ -54,6 +54,23 @@ entirely on the local machine.
   came from elsewhere, describe the *idea*, not where it came from — a reader
   cannot follow the reference anyway.
 
+## Blocker Handling
+
+- When a check fails or work is blocked, investigate the cause and try safe,
+  in-scope alternatives. Do not skip, weaken, or bypass a required check to
+  manufacture success; report the evidence and any remaining failure.
+- Before running tests, check whether they can modify persistent data or
+  services. Isolate them when necessary; if safe isolation is uncertain, stop
+  and ask before proceeding.
+- Treat authorization as limited to the requested task and repositories. A
+  question or request for thoughts is not authorization to implement. Do not
+  infer permission to expand scope, modify persistent data or services, or
+  push/deploy; ask before doing so.
+- Preserve staged and unrelated changes. Do not expand a commit, bypass an
+  approval gate, or modify another repository without permission.
+- If a fix exceeds the approved scope, investigate read-only and present the
+  specific proposed fix and its risks for approval.
+
 ## Conventions
 
 This is a standalone public artifact. The patterns it follows — `_is_htmx()`
