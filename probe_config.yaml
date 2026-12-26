@@ -39,7 +39,7 @@ databases:
 # failure is reported on stderr, which stays visible in both gates. The notebook
 # seeds the gitignored database if it is absent, so the gate needs no prior step.
 tests:
-  command: ".venv/bin/python -m pytest tests/ -q && .venv/bin/jupyter nbconvert --to notebook --execute --stdout notebooks/pricing_walkthrough.ipynb > /dev/null"
+  argv: ["./scripts/run-tests"]
 
 snapshot:
   path: SYSTEM_SNAPSHOT.md

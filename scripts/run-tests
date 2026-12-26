@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+.venv/bin/python -m pytest tests/ -q
+.venv/bin/jupyter nbconvert --to notebook --execute --stdout notebooks/pricing_walkthrough.ipynb > /dev/null
